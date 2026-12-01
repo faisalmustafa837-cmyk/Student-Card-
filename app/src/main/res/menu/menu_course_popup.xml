@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/popup_view_details"
+        android:title="@string/menu_view_details" />
+    <item
+        android:id="@+id/popup_toggle_pin"
+        android:title="@string/menu_toggle_pin" />
+    <item
+        android:id="@+id/popup_edit_course"
+        android:title="@string/menu_edit_course" />
+    <item
+        android:id="@+id/popup_delete_course"
+        android:title="@string/menu_delete_course" />
+</menu>
+

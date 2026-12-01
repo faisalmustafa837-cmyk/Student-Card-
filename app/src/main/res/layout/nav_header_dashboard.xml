@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout Type Demonstrated: LinearLayout (Navigation Drawer Header) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_student_id_card"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_large">
+
+    <ImageView
+        android:id="@+id/ivNavHeaderLogo"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="@dimen/spacing_medium"
+        android:contentDescription="@string/cd_app_logo"
+        android:src="@drawable/ic_school_logo"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/tvNavHeaderName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_medium"
+        android:fontFamily="sans-serif-bold"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        tools:text="Alex Morgan" />
+
+    <TextView
+        android:id="@+id/tvNavHeaderEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="sans-serif"
+        android:textColor="#DBEAFE"
+        android:textSize="@dimen/text_size_small"
+        tools:text="student@example.com" />
+
+</LinearLayout>
+

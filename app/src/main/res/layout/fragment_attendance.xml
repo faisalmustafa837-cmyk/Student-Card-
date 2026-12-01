@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout Type Demonstrated: LinearLayout with ListView (Custom AttendanceAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginTop="@dimen/spacing_medium"
+        android:fontFamily="sans-serif-bold"
+        android:text="@string/attendance_header"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_subtitle" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="@dimen/spacing_small"
+        android:fontFamily="sans-serif"
+        android:text="@string/attendance_subheader"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_size_small" />
+
+    <ListView
+        android:id="@+id/lvAttendance"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0dp"
+        android:paddingBottom="@dimen/spacing_medium" />
+
+</LinearLayout>
+

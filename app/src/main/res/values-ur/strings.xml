@@ -46,7 +46,7 @@
     <string name="password_reset_successful">پاس ورڈ کامیابی سے تبدیل ہو گیا۔</string>
 
     <!-- Dashboard -->
-    <string name="dashboard_title">اسٹوڈنٹ ڈیش بورڈ</string>
+    <string name="dashboard_title">اسٹوڈنٹ پورٹل</string>
     <string name="welcome_format">خوش آمدید، %1$s!</string>
     <string name="dashboard_subtitle">تعلیمی سیشن 2025–2026</string>
     <string name="module_student_card">طالب علم کارڈ</string>
@@ -56,6 +56,90 @@
     <string name="module_profile">پروفائل</string>
     <string name="module_settings">سیٹنگز</string>
     <string name="msg_feature_coming_soon">%1$s ماڈیول جلد دستیاب ہوگا!</string>
+
+    <!-- Tabs & Drawer Navigation (Assignment 3) -->
+    <string name="tab_home">ہوم</string>
+    <string name="tab_courses">کورسز</string>
+    <string name="tab_attendance">حاضری</string>
+    <string name="tab_results">نتائج</string>
+    <string name="drawer_open">نیویگیشن ڈراور کھولیں</string>
+    <string name="drawer_close">نیویگیشن ڈراور بند کریں</string>
+    <string name="drawer_section_portal">تعلیمی پورٹل</string>
+    <string name="drawer_section_account">اکاؤنٹ اور ٹولز</string>
+    <string name="nav_home">ڈیش بورڈ ہوم</string>
+    <string name="nav_courses">اندراج شدہ کورسز</string>
+    <string name="nav_attendance">حاضری ریکارڈ</string>
+    <string name="nav_results">امتحانی نتائج</string>
+    <string name="nav_student_card">ڈیجیٹل اسٹوڈنٹ کارڈ</string>
+    <string name="nav_profile">اسٹوڈنٹ پروفائل</string>
+    <string name="nav_toggle_theme">لائٹ / ڈارک تھیم تبدیل کریں</string>
+    <string name="nav_logout">لاگ آؤٹ</string>
+
+    <!-- Options, Context & Popup Menus (Assignment 3) -->
+    <string name="menu_add_course">نیا کورس شامل کریں</string>
+    <string name="menu_refresh">ڈیٹا ریفریش کریں</string>
+    <string name="menu_toggle_theme">تھیم تبدیل کریں</string>
+    <string name="menu_reset_sample">نمونہ ڈیٹا بحال کریں</string>
+    <string name="menu_profile">میری پروفائل</string>
+    <string name="menu_about">ایپ کے بارے میں</string>
+    <string name="menu_logout">لاگ آؤٹ</string>
+
+    <string name="menu_view_details">تفصیلات دیکھیں</string>
+    <string name="menu_toggle_pin">پن / ان پن کریں</string>
+    <string name="menu_edit_course">کورس ترمیم کریں</string>
+    <string name="menu_delete_course">کورس حذف کریں</string>
+    <string name="menu_mark_present">حاضر لگائیں (+2%)</string>
+    <string name="menu_mark_absent">غیر حاضر لگائیں (-3%)</string>
+
+    <!-- Courses, Attendance & Results -->
+    <string name="courses_header">اندراج شدہ کورسز (SQLite)</string>
+    <string name="courses_subheader">پاپ اپ مینو کے لیے ⋮ دبائیں یا کانٹیکسٹ مینو کے لیے دبا کر رکھیں</string>
+    <string name="attendance_header">حاضری کا جائزہ</string>
+    <string name="attendance_subheader">حاضری اپ ڈیٹ کرنے کے لیے کسی کورس کو دبا کر رکھیں</string>
+    <string name="results_header">سمسٹر گریڈ شیٹ</string>
+    <string name="results_subheader">SQLite سے حاصل کردہ تعلیمی ریکارڈ</string>
+    <string name="cgpa_summary_format">مجموعی جی پی اے: %1$.2f  •  %2$d کورسز</string>
+    <string name="credits_format">%1$d کریڈٹ</string>
+    <string name="attendance_percent_format">%1$d%% حاضری</string>
+    <string name="grade_badge_format">گریڈ: %1$s</string>
+    <string name="status_eligible">اہل (≥75%)</string>
+    <string name="status_low_attendance">کم حاضری</string>
+    <string name="empty_courses_message">کوئی کورس موجود نہیں۔ نیا کورس شامل کرنے کے لیے + دبائیں۔</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="dialog_add_course_title">نیا کورس شامل کریں</string>
+    <string name="dialog_edit_course_title">کورس میں ترمیم کریں</string>
+    <string name="dialog_delete_title">کورس حذف کریں</string>
+    <string name="dialog_delete_message">کیا آپ %1$s (%2$s) کو حذف کرنا چاہتے ہیں؟</string>
+    <string name="dialog_course_details_title">کورس کی تفصیلات</string>
+    <string name="dialog_settings_title">تھیم اور سیٹنگز</string>
+    <string name="dialog_about_title">اسٹوڈنٹ کارڈ ایپ کے بارے میں</string>
+    <string name="dialog_about_message">StudentCardApp v2.0\n\nاس میں SQLite ڈیٹابیس، کسٹم اور ڈیفالٹ اڈاپٹرز، ٹیبز، نیویگیشن ڈراور اور مینیوز شامل ہیں۔</string>
+    <string name="hint_course_code">کورس کوڈ (مثلاً CS-401)</string>
+    <string name="hint_course_title">کورس کا نام</string>
+    <string name="hint_instructor">استاد کا نام</string>
+    <string name="hint_credits">کریڈٹ آورز (1–5)</string>
+    <string name="hint_attendance">حاضری فیصد (0–100)</string>
+    <string name="hint_grade">گریڈ (مثلاً A, A-, B+)</string>
+    <string name="btn_save">محفوظ کریں</string>
+    <string name="btn_cancel">منسوخ</string>
+    <string name="btn_delete">حذف کریں</string>
+    <string name="btn_ok">ٹھیک ہے</string>
+    <string name="btn_light_mode">لائٹ موڈ</string>
+    <string name="btn_dark_mode">ڈارک موڈ</string>
+    <string name="btn_system_mode">سسٹم کے مطابق</string>
+
+    <string name="error_course_fields">برائے مہربانی کورس کوڈ، نام اور استاد درج کریں</string>
+    <string name="error_invalid_number">برائے مہربانی کریڈٹس اور حاضری کے لیے درست نمبر درج کریں</string>
+    <string name="msg_course_added">کورس SQLite میں شامل ہو گیا</string>
+    <string name="msg_course_updated">کورس اپ ڈیٹ ہو گیا</string>
+    <string name="msg_course_deleted">کورس حذف کر دیا گیا</string>
+    <string name="msg_course_pinned">کورس اوپر پن کر دیا گیا</string>
+    <string name="msg_course_unpinned">کورس ان پن کر دیا گیا</string>
+    <string name="msg_data_refreshed">ڈیٹا SQLite سے ریفریش ہو گیا</string>
+    <string name="msg_sample_reset">نمونہ کورسز بحال ہو گئے</string>
+    <string name="msg_attendance_updated">حاضری %1$d%% پر اپ ڈیٹ ہو گئی</string>
+    <string name="msg_theme_switched">تھیم تبدیل ہو گئی</string>
 
     <!-- Profile -->
     <string name="profile_title">طالب علم پروفائل</string>
@@ -94,5 +178,7 @@
     <string name="cd_qr_code">کیو آر کوڈ</string>
     <string name="cd_card_chip">سمارٹ چپ</string>
     <string name="cd_module_icon">ماڈیول آئیکن</string>
+    <string name="cd_more_options">مزید اختیارات</string>
+    <string name="cd_pinned_star">پن شدہ کورس</string>
+    <string name="cd_add_course">نیا کورس شامل کریں</string>
 </resources>
-
