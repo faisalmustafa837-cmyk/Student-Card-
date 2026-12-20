@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Network & Notification Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,7 +15,14 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.StudentCardApp">
+        android:theme="@style/Theme.StudentCardApp"
+        android:usesCleartextTraffic="true">
+
+        <!-- Internal Content Provider for Offline SQLite Courses & Notices -->
+        <provider
+            android:name=".StudentContentProvider"
+            android:authorities="com.example.studentcardapp.provider"
+            android:exported="false" />
 
         <!-- 1. Splash Screen (Launcher) -->
         <activity
@@ -56,9 +68,31 @@
             android:name=".ProfileActivity"
             android:exported="false" />
 
-        <!-- 8. Student Card Screen (Preserved base project feature) -->
+        <!-- 8. Student Card Screen -->
         <activity
             android:name=".StudentCardActivity"
+            android:exported="false" />
+
+        <!-- 9. Web Services & Offline Sync Screen -->
+        <activity
+            android:name=".WebServicesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 10. Mini Browser (WebView) Screen -->
+        <activity
+            android:name=".MiniBrowserActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 11. Campus Map Screen -->
+        <activity
+            android:name=".CampusMapActivity"
+            android:exported="false" />
+
+        <!-- 12. AI OCR Scanner (Google ML Kit) Screen -->
+        <activity
+            android:name=".OcrScannerActivity"
             android:exported="false" />
 
     </application>

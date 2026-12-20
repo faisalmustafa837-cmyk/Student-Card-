@@ -87,7 +87,7 @@
             android:alignmentMode="alignMargins"
             android:columnCount="2"
             android:columnOrderPreserved="false"
-            android:rowCount="3"
+            android:rowCount="5"
             android:useDefaultMargins="true">
 
             <!-- 1. Student Card Module -->
@@ -330,6 +330,170 @@
                         android:layout_marginTop="@dimen/spacing_medium"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/module_settings"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_card_title" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 7. Web Services & Offline Sync Module -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardWebServices"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/spacing_small"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_large">
+
+                    <ImageView
+                        android:layout_width="@dimen/dashboard_card_icon_size"
+                        android:layout_height="@dimen/dashboard_card_icon_size"
+                        android:contentDescription="@string/cd_module_icon"
+                        android:src="@drawable/ic_cloud_sync" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:fontFamily="sans-serif-bold"
+                        android:text="@string/module_web_services"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_card_title" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 8. Mini Browser (WebView) Module -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMiniBrowser"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/spacing_small"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_large">
+
+                    <ImageView
+                        android:layout_width="@dimen/dashboard_card_icon_size"
+                        android:layout_height="@dimen/dashboard_card_icon_size"
+                        android:contentDescription="@string/cd_module_icon"
+                        android:src="@drawable/ic_web" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:fontFamily="sans-serif-bold"
+                        android:text="@string/module_mini_browser"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_card_title" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 9. Campus Map Module -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCampusMap"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/spacing_small"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_large">
+
+                    <ImageView
+                        android:layout_width="@dimen/dashboard_card_icon_size"
+                        android:layout_height="@dimen/dashboard_card_icon_size"
+                        android:contentDescription="@string/cd_module_icon"
+                        android:src="@drawable/ic_map" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:fontFamily="sans-serif-bold"
+                        android:text="@string/module_campus_map"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_card_title" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 10. AI OCR Scanner (Google ML Kit) Module -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardOcrScanner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/spacing_small"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_large">
+
+                    <ImageView
+                        android:layout_width="@dimen/dashboard_card_icon_size"
+                        android:layout_height="@dimen/dashboard_card_icon_size"
+                        android:contentDescription="@string/cd_module_icon"
+                        android:src="@drawable/ic_ocr" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:fontFamily="sans-serif-bold"
+                        android:text="@string/module_ocr_scanner"
                         android:textAlignment="center"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_size_card_title" />

@@ -181,4 +181,73 @@
     <string name="cd_more_options">More Course Options</string>
     <string name="cd_pinned_star">Pinned Course Indicator</string>
     <string name="cd_add_course">Add New Course</string>
+
+    <!-- Task 4 Modules: ContentProvider, Web Services, Mini Browser, Map, Notifications, ML Kit OCR -->
+    <string name="drawer_section_smart">Cloud, Web &amp; AI Modules</string>
+    <string name="module_web_services">Web Sync &amp; API</string>
+    <string name="module_mini_browser">Mini Browser</string>
+    <string name="module_campus_map">Campus Map</string>
+    <string name="module_ocr_scanner">AI OCR Scanner</string>
+    <string name="nav_web_services">Web Services &amp; Sync</string>
+    <string name="nav_mini_browser">Mini Browser (WebView)</string>
+    <string name="nav_campus_map">Campus Map</string>
+    <string name="nav_ocr_scanner">AI OCR Scanner (ML Kit)</string>
+    <string name="nav_broadcast_alert">Send Instant Alert</string>
+    <string name="menu_broadcast_alert">Send Test Alert</string>
+
+    <!-- Web Services & Offline ContentProvider -->
+    <string name="web_services_title">Web Services &amp; Sync</string>
+    <string name="sync_status_header">Offline ContentProvider &amp; REST API</string>
+    <string name="sync_endpoint_label">Endpoint: https://jsonplaceholder.typicode.com/posts</string>
+    <string name="btn_sync_get">Sync API (GET)</string>
+    <string name="btn_post_notice">Post Notice (POST)</string>
+    <string name="label_last_json">Latest REST API Response Preview</string>
+    <string name="label_synced_notices">Cached Notices (StudentContentProvider / SQLite)</string>
+    <string name="dialog_post_notice_title">Publish Campus Notice (HTTP POST)</string>
+    <string name="hint_notice_title">Notice Title</string>
+    <string name="hint_notice_body">Notice Message</string>
+    <string name="error_notice_fields">Please enter both notice title and message</string>
+
+    <!-- Mini Browser (WebView) -->
+    <string name="mini_browser_title">Campus Mini Browser</string>
+    <string name="hint_browser_url">Enter URL (https://...)</string>
+    <string name="btn_go">Go</string>
+    <string name="chip_local_portal">Local Web App</string>
+    <string name="chip_github_repo">GitHub Repo</string>
+    <string name="chip_wikipedia">Wikipedia</string>
+    <string name="chip_android_docs">Android Docs</string>
+    <string name="cd_browser_back">Browser Back</string>
+    <string name="cd_browser_forward">Browser Forward</string>
+    <string name="cd_browser_refresh">Reload Page</string>
+    <string name="cd_browser_home">Load Embedded Portal</string>
+
+    <!-- Campus Map -->
+    <string name="campus_map_title">Campus Interactive Map</string>
+    <string name="campus_map_subtitle">Tap any campus landmark marker or chip to inspect location</string>
+    <string name="chip_main_campus">Main Campus</string>
+    <string name="chip_cs_dept">CS &amp; IT Dept</string>
+    <string name="chip_library">Central Library</string>
+    <string name="chip_innovation_lab">AI &amp; Mobile Lab</string>
+
+    <!-- Notifications -->
+    <string name="alert_test_title">Campus Portal Broadcast</string>
+    <string name="alert_test_message">Instant alert delivered via NotificationHelper from StudentCardApp!</string>
+    <string name="msg_alert_sent">Notification broadcast to device status bar</string>
+    <string name="msg_notification_denied">Allow notification permission in Settings to see status-bar alerts</string>
+
+    <!-- ML Kit OCR Scanner -->
+    <string name="ocr_scanner_title">AI OCR Scanner (ML Kit)</string>
+    <string name="ocr_subtitle">Extract text from ID cards, notes, or photos using on-device Google ML Kit</string>
+    <string name="btn_load_sample_card">Sample ID Card</string>
+    <string name="btn_pick_gallery">Pick Gallery</string>
+    <string name="btn_take_photo">Camera</string>
+    <string name="btn_run_ocr">Extract Text (OCR)</string>
+    <string name="btn_copy_ocr">Copy Text</string>
+    <string name="btn_broadcast_ocr">Send Alert</string>
+    <string name="hint_ocr_result">Extracted text will appear here…</string>
+    <string name="ocr_processing">Running Google ML Kit Text Recognition…</string>
+    <string name="ocr_no_text">No text detected in image. Try a clearer image or Sample ID Card.</string>
+    <string name="ocr_success_format">Extracted %1$d lines of text via ML Kit</string>
+    <string name="ocr_copied">Extracted text copied to clipboard</string>
+    <string name="cd_ocr_preview">OCR Input Image Preview</string>
 </resources>

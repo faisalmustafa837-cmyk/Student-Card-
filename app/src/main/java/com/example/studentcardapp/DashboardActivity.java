@@ -1,6 +1,9 @@
 package com.example.studentcardapp;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -9,6 +12,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,10 +48,19 @@ public class DashboardActivity extends AppCompatActivity
     private String userName;
     private String userEmail;
 
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (!isGranted) {
+                    Toast.makeText(this, R.string.msg_notification_denied, Toast.LENGTH_SHORT).show();
+                }
+            });
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
+
+        requestNotificationPermissionIfNeeded();
 
         // Retrieve user data passed via Intent extras
         userEmail = getIntent().getStringExtra(AuthManager.EXTRA_USER_EMAIL);
@@ -227,6 +241,9 @@ public class DashboardActivity extends AppCompatActivity
         } else if (id == R.id.action_toggle_theme) {
             CourseDialogHelper.showAppearanceSettingsDialog(this);
             return true;
+        } else if (id == R.id.action_broadcast_alert) {
+            triggerInstantAlert();
+            return true;
         } else if (id == R.id.action_reset_sample) {
             dbHelper.resetToSampleData();
             notifyAllTabsDataChanged();
@@ -262,6 +279,16 @@ public class DashboardActivity extends AppCompatActivity
             navigateToTab(2);
         } else if (id == R.id.nav_results) {
             navigateToTab(3);
+        } else if (id == R.id.nav_web_services) {
+            startActivity(new Intent(DashboardActivity.this, WebServicesActivity.class));
+        } else if (id == R.id.nav_mini_browser) {
+            startActivity(new Intent(DashboardActivity.this, MiniBrowserActivity.class));
+        } else if (id == R.id.nav_campus_map) {
+            startActivity(new Intent(DashboardActivity.this, CampusMapActivity.class));
+        } else if (id == R.id.nav_ocr_scanner) {
+            startActivity(new Intent(DashboardActivity.this, OcrScannerActivity.class));
+        } else if (id == R.id.nav_broadcast_alert) {
+            triggerInstantAlert();
         } else if (id == R.id.nav_student_card) {
             openStudentCardActivity();
         } else if (id == R.id.nav_profile) {
@@ -288,6 +315,24 @@ public class DashboardActivity extends AppCompatActivity
         intent.putExtra(AuthManager.EXTRA_USER_NAME, userName);
         intent.putExtra(AuthManager.EXTRA_USER_EMAIL, userEmail);
         startActivity(intent);
+    }
+
+    private void triggerInstantAlert() {
+        NotificationHelper.showNotification(
+                this,
+                getString(R.string.alert_test_title),
+                getString(R.string.alert_test_message)
+        );
+        Toast.makeText(this, R.string.msg_alert_sent, Toast.LENGTH_SHORT).show();
+    }
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
     }
 
     private void performLogout() {

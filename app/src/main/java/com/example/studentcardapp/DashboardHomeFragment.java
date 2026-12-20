@@ -16,7 +16,7 @@ import com.google.android.material.card.MaterialCardView;
 /**
  * Tab 0: DashboardHomeFragment
  * Displays the personalized student welcome banner and 2-column GridLayout
- * of module cards (preserving Assignment 2's GridLayout design).
+ * of module cards (preserving Assignment 2 & 3 GridLayout while adding Task 4 modules).
  */
 public class DashboardHomeFragment extends Fragment {
 
@@ -63,58 +63,42 @@ public class DashboardHomeFragment extends Fragment {
         MaterialCardView cardResults = view.findViewById(R.id.cardResults);
         MaterialCardView cardProfile = view.findViewById(R.id.cardProfile);
         MaterialCardView cardSettings = view.findViewById(R.id.cardSettings);
+        MaterialCardView cardWebServices = view.findViewById(R.id.cardWebServices);
+        MaterialCardView cardMiniBrowser = view.findViewById(R.id.cardMiniBrowser);
+        MaterialCardView cardCampusMap = view.findViewById(R.id.cardCampusMap);
+        MaterialCardView cardOcrScanner = view.findViewById(R.id.cardOcrScanner);
 
         tvWelcome.setText(getString(R.string.welcome_format, userName));
 
-        View.OnClickListener profileClick = new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(requireContext(), ProfileActivity.class);
-                intent.putExtra(AuthManager.EXTRA_USER_NAME, userName);
-                intent.putExtra(AuthManager.EXTRA_USER_EMAIL, userEmail);
-                startActivity(intent);
-            }
+        View.OnClickListener profileClick = v -> {
+            Intent intent = new Intent(requireContext(), ProfileActivity.class);
+            intent.putExtra(AuthManager.EXTRA_USER_NAME, userName);
+            intent.putExtra(AuthManager.EXTRA_USER_EMAIL, userEmail);
+            startActivity(intent);
         };
         cardHeaderProfile.setOnClickListener(profileClick);
         cardProfile.setOnClickListener(profileClick);
 
-        cardStudentCard.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(requireContext(), StudentCardActivity.class);
-                intent.putExtra(AuthManager.EXTRA_USER_NAME, userName);
-                intent.putExtra(AuthManager.EXTRA_USER_EMAIL, userEmail);
-                startActivity(intent);
-            }
+        cardStudentCard.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), StudentCardActivity.class);
+            intent.putExtra(AuthManager.EXTRA_USER_NAME, userName);
+            intent.putExtra(AuthManager.EXTRA_USER_EMAIL, userEmail);
+            startActivity(intent);
         });
 
-        cardCourses.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                selectDashboardTab(1);
-            }
-        });
+        cardCourses.setOnClickListener(v -> selectDashboardTab(1));
+        cardAttendance.setOnClickListener(v -> selectDashboardTab(2));
+        cardResults.setOnClickListener(v -> selectDashboardTab(3));
+        cardSettings.setOnClickListener(v -> CourseDialogHelper.showAppearanceSettingsDialog(requireContext()));
 
-        cardAttendance.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                selectDashboardTab(2);
-            }
-        });
-
-        cardResults.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                selectDashboardTab(3);
-            }
-        });
-
-        cardSettings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                CourseDialogHelper.showAppearanceSettingsDialog(requireContext());
-            }
-        });
+        cardWebServices.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), WebServicesActivity.class)));
+        cardMiniBrowser.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), MiniBrowserActivity.class)));
+        cardCampusMap.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), CampusMapActivity.class)));
+        cardOcrScanner.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), OcrScannerActivity.class)));
     }
 
     private void selectDashboardTab(int tabIndex) {
@@ -123,4 +107,3 @@ public class DashboardHomeFragment extends Fragment {
         }
     }
 }
-

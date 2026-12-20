@@ -11,13 +11,14 @@ import java.util.List;
 
 /**
  * StudentPortalDbHelper provides SQLite database persistence for enrolled courses,
- * attendance tracking, and semester grade records.
+ * attendance tracking, grade records, and synced campus notices.
  */
 public class StudentPortalDbHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "student_portal.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
+    // Courses Table
     public static final String TABLE_COURSES = "courses";
     public static final String COL_ID = "id";
     public static final String COL_CODE = "code";
@@ -28,13 +29,21 @@ public class StudentPortalDbHelper extends SQLiteOpenHelper {
     public static final String COL_GRADE = "grade";
     public static final String COL_FAVORITE = "is_favorite";
 
+    // Notices Table (Web Service Offline Sync Cache)
+    public static final String TABLE_NOTICES = "notices";
+    public static final String COL_NOTICE_ID = "id";
+    public static final String COL_NOTICE_TITLE = "title";
+    public static final String COL_NOTICE_BODY = "body";
+    public static final String COL_NOTICE_AUTHOR = "author";
+    public static final String COL_NOTICE_SYNCED_AT = "synced_at";
+
     public StudentPortalDbHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String createCoursesTable = "CREATE TABLE " + TABLE_COURSES + " ("
+        String createCoursesTable = "CREATE TABLE IF NOT EXISTS " + TABLE_COURSES + " ("
                 + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + COL_CODE + " TEXT NOT NULL, "
                 + COL_TITLE + " TEXT NOT NULL, "
@@ -44,14 +53,28 @@ public class StudentPortalDbHelper extends SQLiteOpenHelper {
                 + COL_GRADE + " TEXT NOT NULL, "
                 + COL_FAVORITE + " INTEGER NOT NULL DEFAULT 0)";
         db.execSQL(createCoursesTable);
-
         seedInitialCourses(db);
+
+        createNoticesTable(db);
+        seedInitialNotices(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_COURSES);
-        onCreate(db);
+        if (oldVersion < 2) {
+            createNoticesTable(db);
+            seedInitialNotices(db);
+        }
+    }
+
+    private void createNoticesTable(SQLiteDatabase db) {
+        String createNoticesSql = "CREATE TABLE IF NOT EXISTS " + TABLE_NOTICES + " ("
+                + COL_NOTICE_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_NOTICE_TITLE + " TEXT NOT NULL, "
+                + COL_NOTICE_BODY + " TEXT NOT NULL, "
+                + COL_NOTICE_AUTHOR + " TEXT NOT NULL, "
+                + COL_NOTICE_SYNCED_AT + " TEXT NOT NULL)";
+        db.execSQL(createNoticesSql);
     }
 
     /**
@@ -69,6 +92,36 @@ public class StudentPortalDbHelper extends SQLiteOpenHelper {
         for (Course course : defaults) {
             db.insert(TABLE_COURSES, null, toContentValues(course));
         }
+    }
+
+    /**
+     * Seeds initial offline notices so the sync feed works without network access.
+     */
+    private void seedInitialNotices(SQLiteDatabase db) {
+        insertNoticeInternal(db,
+                "Welcome to Campus Offline Cache",
+                "Notices fetched from the REST Web Service are saved inside SQLite via StudentContentProvider for offline reading.",
+                "Offline Cache",
+                "Cached Default");
+        insertNoticeInternal(db,
+                "Final Semester Project Guidelines",
+                "Submit your mobile app repository link, API tests in Postman, and WebView module documentation before the deadline.",
+                "CS Department",
+                "Cached Default");
+        insertNoticeInternal(db,
+                "Library Smart Card Verification",
+                "Digital Student ID cards can now be scanned using the built-in ML Kit OCR scanner.",
+                "Admin Office",
+                "Cached Default");
+    }
+
+    private void insertNoticeInternal(SQLiteDatabase db, String title, String body, String author, String syncedAt) {
+        ContentValues values = new ContentValues();
+        values.put(COL_NOTICE_TITLE, title);
+        values.put(COL_NOTICE_BODY, body);
+        values.put(COL_NOTICE_AUTHOR, author);
+        values.put(COL_NOTICE_SYNCED_AT, syncedAt);
+        db.insert(TABLE_NOTICES, null, values);
     }
 
     /**
@@ -208,4 +261,3 @@ public class StudentPortalDbHelper extends SQLiteOpenHelper {
         return values;
     }
 }
-

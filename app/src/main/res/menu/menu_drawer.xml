@@ -20,6 +20,31 @@
             android:title="@string/nav_results" />
     </group>
 
+    <item android:title="@string/drawer_section_smart">
+        <menu>
+            <item
+                android:id="@+id/nav_web_services"
+                android:icon="@drawable/ic_cloud_sync"
+                android:title="@string/nav_web_services" />
+            <item
+                android:id="@+id/nav_mini_browser"
+                android:icon="@drawable/ic_web"
+                android:title="@string/nav_mini_browser" />
+            <item
+                android:id="@+id/nav_campus_map"
+                android:icon="@drawable/ic_map"
+                android:title="@string/nav_campus_map" />
+            <item
+                android:id="@+id/nav_ocr_scanner"
+                android:icon="@drawable/ic_ocr"
+                android:title="@string/nav_ocr_scanner" />
+            <item
+                android:id="@+id/nav_broadcast_alert"
+                android:icon="@drawable/ic_notifications"
+                android:title="@string/nav_broadcast_alert" />
+        </menu>
+    </item>
+
     <item android:title="@string/drawer_section_account">
         <menu>
             <item
@@ -42,4 +67,3 @@
     </item>
 
 </menu>
-

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Web Portal (Embedded PWA)</title>
+    <style>
+        :root {
+            --primary: #1a56db;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #0e9f6e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.22);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        p.sub { font-size: 13px; opacity: 0.9; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .card h2 { font-size: 16px; margin-bottom: 10px; color: var(--primary); }
+        .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+        .row:last-child { border-bottom: none; }
+        label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; margin-top: 8px; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <span class="badge">EMBEDDED WEBVIEW APP • OFFLINE READY</span>
+        <h1>StudentCardApp Web Portal</h1>
+        <p class="sub">Cross-platform HTML5 + CSS3 + JS mini web app embedded inside Android WebView.</p>
+    </div>
+
+    <div class="card">
+        <h2>Academic Calendar Highlights</h2>
+        <div class="row"><span>Mid-Term Examinations</span><strong>Nov 12 – Nov 20</strong></div>
+        <div class="row"><span>Final Project Submission</span><strong>Dec 24, 2026</strong></div>
+        <div class="row"><span>Winter Semester Break</span><strong>Dec 28 – Jan 05</strong></div>
+    </div>
+
+    <div class="card">
+        <h2>Interactive Quick GPA Estimator</h2>
+        <label for="points">Total Quality Points (e.g. 54)</label>
+        <input id="points" type="number" value="56" />
+        <label for="credits">Total Credit Hours (e.g. 16)</label>
+        <input id="credits" type="number" value="16" />
+        <button onclick="calcGpa()">Calculate Semester GPA</button>
+        <div id="gpaOut" class="result"></div>
+    </div>
+
+    <script>
+        function calcGpa() {
+            const p = parseFloat(document.getElementById('points').value);
+            const c = parseFloat(document.getElementById('credits').value);
+            const out = document.getElementById('gpaOut');
+            if (!c || c <= 0 || isNaN(p)) {
+                out.style.display = 'block';
+                out.textContent = 'Please enter valid credit hours (> 0).';
+                return;
+            }
+            const gpa = Math.min(4.0, (p / c)).toFixed(2);
+            out.style.display = 'block';
+            out.textContent = 'Estimated Semester GPA: ' + gpa + ' / 4.00';
+        }
+    </script>
+</body>
+</html>

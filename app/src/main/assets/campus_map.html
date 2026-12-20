@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Campus Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        html, body, #map, #offlineMap {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #e2e8f0;
+        }
+        #offlineMap {
+            display: none;
+            position: relative;
+            background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+            overflow: hidden;
+        }
+        .offline-banner {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            text-align: center;
+            z-index: 10;
+        }
+        .pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background: #1a56db;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            border: 2px solid #fff;
+        }
+        .pin.active {
+            background: #0e9f6e;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="offlineMap">
+        <div class="offline-banner">Interactive Campus Blueprint (Offline Map Mode)</div>
+        <svg width="100%" height="100%" viewBox="0 0 400 500" preserveAspectRatio="none">
+            <rect x="0" y="0" width="400" height="500" fill="#e0f2fe" />
+            <path d="M0,250 L400,250 M200,0 L200,500" stroke="#ffffff" stroke-width="16" />
+            <path d="M40,100 L360,100 L360,400 L40,400 Z" fill="none" stroke="#93c5fd" stroke-width="6" stroke-dasharray="10,6" />
+            <rect x="65" y="135" width="90" height="70" rx="10" fill="#bfdbfe" stroke="#3b82f6" />
+            <rect x="245" y="135" width="90" height="70" rx="10" fill="#bfdbfe" stroke="#3b82f6" />
+            <rect x="65" y="295" width="90" height="70" rx="10" fill="#bbf7d0" stroke="#10b981" />
+            <rect x="245" y="295" width="90" height="70" rx="10" fill="#fde68a" stroke="#f59e0b" />
+        </svg>
+        <div id="pin-main" class="pin active" style="left: 28%; top: 34%;" onclick="focusLandmark('main')">Main Campus</div>
+        <div id="pin-cs" class="pin" style="left: 72%; top: 34%;" onclick="focusLandmark('cs')">CS &amp; IT Dept</div>
+        <div id="pin-lib" class="pin" style="left: 28%; top: 66%;" onclick="focusLandmark('lib')">Central Library</div>
+        <div id="pin-lab" class="pin" style="left: 72%; top: 66%;" onclick="focusLandmark('lab')">AI &amp; Mobile Lab</div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const landmarks = {
+            main: { name: "Main Campus Block", lat: 33.6518, lng: 73.1566, desc: "Admin Office, Student Affairs & ID Card Desk" },
+            cs:   { name: "CS & IT Department", lat: 33.6526, lng: 73.1579, desc: "Faculty Offices, Lecture Halls 1–8 & Seminar Room" },
+            lib:  { name: "Central Library", lat: 33.6509, lng: 73.1558, desc: "Digital Archive, Study Pods & Smart Card Entry" },
+            lab:  { name: "AI & Mobile Innovation Lab", lat: 33.6514, lng: 73.1586, desc: "Android Studio Workstations & ML Kit Research Lab" }
+        };
+
+        let leafletMap = null;
+        const markers = {};
+
+        function initMap() {
+            if (typeof L === "undefined") {
+                showOfflineMap();
+                return;
+            }
+            try {
+                leafletMap = L.map("map").setView([landmarks.main.lat, landmarks.main.lng], 17);
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    maxZoom: 19,
+                    attribution: "© OpenStreetMap"
+                }).addTo(leafletMap);
+
+                Object.keys(landmarks).forEach(key => {
+                    const lm = landmarks[key];
+                    const marker = L.marker([lm.lat, lm.lng]).addTo(leafletMap)
+                        .bindPopup("<b>" + lm.name + "</b><br>" + lm.desc);
+                    markers[key] = marker;
+                });
+                markers.main.openPopup();
+            } catch (e) {
+                showOfflineMap();
+            }
+        }
+
+        function showOfflineMap() {
+            document.getElementById("map").style.display = "none";
+            document.getElementById("offlineMap").style.display = "block";
+        }
+
+        function focusLandmark(key) {
+            const lm = landmarks[key] || landmarks.main;
+            if (leafletMap && markers[key]) {
+                leafletMap.setView([lm.lat, lm.lng], 18, { animate: true });
+                markers[key].openPopup();
+            }
+            document.querySelectorAll(".pin").forEach(el => el.classList.remove("active"));
+            const activePin = document.getElementById("pin-" + key);
+            if (activePin) activePin.classList.add("active");
+        }
+
+        initMap();
+    </script>
+</body>
+</html>

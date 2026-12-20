@@ -23,6 +23,11 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_broadcast_alert"
+        android:title="@string/menu_broadcast_alert"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_reset_sample"
         android:title="@string/menu_reset_sample"
         app:showAsAction="never" />

@@ -108,10 +108,12 @@ public final class CourseDialogHelper {
                     existingCourse.setGrade(grade);
                     dbHelper.updateCourse(existingCourse);
                     Toast.makeText(context, R.string.msg_course_updated, Toast.LENGTH_SHORT).show();
+                    NotificationHelper.showNotification(context, "Course Updated", code + " • " + title);
                 } else {
                     Course newCourse = new Course(code, title, instructor, credits, attendance, grade, false);
                     dbHelper.insertCourse(newCourse);
                     Toast.makeText(context, R.string.msg_course_added, Toast.LENGTH_SHORT).show();
+                    NotificationHelper.showNotification(context, "New Course Enrolled", code + " • " + title);
                 }
 
                 if (listener != null) {

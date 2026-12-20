@@ -57,4 +57,14 @@ public class ExampleUnitTest {
         course.setAttendancePercent(-10);
         assertEquals(0, course.getAttendancePercent());
     }
+
+    @Test
+    public void noticeModel_preservesFields() {
+        Notice notice = new Notice(1, "Campus Sync", "Synced body", "API", "20 Dec 2026");
+        assertEquals(1, notice.getId());
+        assertEquals("Campus Sync", notice.getTitle());
+        assertEquals("Synced body", notice.getBody());
+        assertEquals("API", notice.getAuthor());
+        assertEquals("20 Dec 2026", notice.getSyncedAt());
+    }
 }

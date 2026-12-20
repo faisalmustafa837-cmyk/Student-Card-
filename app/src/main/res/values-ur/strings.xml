@@ -181,4 +181,68 @@
     <string name="cd_more_options">مزید اختیارات</string>
     <string name="cd_pinned_star">پن شدہ کورس</string>
     <string name="cd_add_course">نیا کورس شامل کریں</string>
+
+    <!-- Task 4 Modules -->
+    <string name="drawer_section_smart">کلاؤڈ، ویب اور اے آئی ماڈیولز</string>
+    <string name="module_web_services">ویب سنک اور API</string>
+    <string name="module_mini_browser">منی براؤزر</string>
+    <string name="module_campus_map">کیمپس میپ</string>
+    <string name="module_ocr_scanner">AI OCR سکینر</string>
+    <string name="nav_web_services">ویب سروسز اور سنک</string>
+    <string name="nav_mini_browser">منی براؤزر (WebView)</string>
+    <string name="nav_campus_map">کیمپس میپ</string>
+    <string name="nav_ocr_scanner">AI OCR سکینر (ML Kit)</string>
+    <string name="nav_broadcast_alert">فوری الرٹ بھیجیں</string>
+    <string name="menu_broadcast_alert">ٹیسٹ الرٹ بھیجیں</string>
+
+    <string name="web_services_title">ویب سروسز اور سنک</string>
+    <string name="sync_status_header">آف لائن ContentProvider اور REST API</string>
+    <string name="sync_endpoint_label">اینڈ پوائنٹ: https://jsonplaceholder.typicode.com/posts</string>
+    <string name="btn_sync_get">API سنک (GET)</string>
+    <string name="btn_post_notice">نوٹس پوسٹ کریں (POST)</string>
+    <string name="label_last_json">تازہ ترین REST API جواب</string>
+    <string name="label_synced_notices">محفوظ شدہ نوٹس (SQLite)</string>
+    <string name="dialog_post_notice_title">کیمپس نوٹس شائع کریں (HTTP POST)</string>
+    <string name="hint_notice_title">نوٹس کا عنوان</string>
+    <string name="hint_notice_body">نوٹس کا پیغام</string>
+    <string name="error_notice_fields">عنوان اور پیغام دونوں درج کریں</string>
+
+    <string name="mini_browser_title">کیمپس منی براؤزر</string>
+    <string name="hint_browser_url">یو آر ایل درج کریں (https://...)</string>
+    <string name="btn_go">جائیں</string>
+    <string name="chip_local_portal">لوکل ویب ایپ</string>
+    <string name="chip_github_repo">GitHub ریپو</string>
+    <string name="chip_wikipedia">ویکیپیڈیا</string>
+    <string name="chip_android_docs">اینڈرائیڈ دستاویزات</string>
+    <string name="cd_browser_back">پیچھے</string>
+    <string name="cd_browser_forward">آگے</string>
+    <string name="cd_browser_refresh">ری لوڈ</string>
+    <string name="cd_browser_home">لوکل پورٹل</string>
+
+    <string name="campus_map_title">کیمپس انٹرایکٹو میپ</string>
+    <string name="campus_map_subtitle">مقام دیکھنے کے لیے کسی بھی عمارت کے بٹن پر ٹیپ کریں</string>
+    <string name="chip_main_campus">مین کیمپس</string>
+    <string name="chip_cs_dept">کمپیوٹر سائنس</string>
+    <string name="chip_library">سینٹرل لائبریری</string>
+    <string name="chip_innovation_lab">AI اور موبائل لیب</string>
+
+    <string name="alert_test_title">کیمپس پورٹل نشریات</string>
+    <string name="alert_test_message">StudentCardApp کی جانب سے فوری نوٹیفکیشن الرٹ!</string>
+    <string name="msg_alert_sent">نوٹیفکیشن سٹیٹس بار میں بھیج دیا گیا</string>
+    <string name="msg_notification_denied">الرٹ دیکھنے کے لیے نوٹیفکیشن کی اجازت دیں</string>
+
+    <string name="ocr_scanner_title">AI OCR سکینر (ML Kit)</string>
+    <string name="ocr_subtitle">Google ML Kit کے ذریعے تصویر یا کارڈ سے تحریر نکالیں</string>
+    <string name="btn_load_sample_card">نمونہ آئی ڈی کارڈ</string>
+    <string name="btn_pick_gallery">گیلری</string>
+    <string name="btn_take_photo">کیمرہ</string>
+    <string name="btn_run_ocr">تحریر نکالیں (OCR)</string>
+    <string name="btn_copy_ocr">کاپی کریں</string>
+    <string name="btn_broadcast_ocr">الرٹ بھیجیں</string>
+    <string name="hint_ocr_result">نکالی گئی تحریر یہاں نظر آئے گی…</string>
+    <string name="ocr_processing">Google ML Kit چل رہا ہے…</string>
+    <string name="ocr_no_text">تصویر میں کوئی تحریر نہیں ملی</string>
+    <string name="ocr_success_format">ML Kit کے ذریعے %1$d سطریں نکال لی گئیں</string>
+    <string name="ocr_copied">تحریر کلپ بورڈ پر کاپی ہو گئی</string>
+    <string name="cd_ocr_preview">OCR تصویر</string>
 </resources>
